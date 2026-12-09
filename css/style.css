@@ -173,10 +173,10 @@ p { margin: 0; }
 /* ---------- Первый экран ---------- */
 .hero {
   position: relative;
-  --fa: clamp(1.3rem, 3.2vw, 3.4rem);      /* «Ты не должна быть идеальной.» */
-  --fb: clamp(2.1rem, 5.5vw, 5.8rem);      /* «Ты должна быть» */
-  --fc: clamp(3.4rem, 12vw, 12.5rem);      /* «королевой.» */
-  --logo-w: min(36vw, 32.5rem, 60vh);
+  --fa: clamp(1.2rem, 2.4vw, 2.5rem);      /* «Ты не должна быть идеальной.» */
+  --fb: clamp(1.9rem, 4vw, 4.2rem);        /* «Ты должна быть» */
+  --fc: clamp(3.2rem, 8.6vw, 9rem);        /* «королевой.» */
+  --logo-w: min(26vw, 23rem, 44vh);
   --logo-gap: clamp(1.25rem, 3.5vh, 2.75rem);
   /* высота = логотип + слоган + подпись + немного воздуха.
      Не меньше экрана минус полоска лент (блок «Пять способов» начинается уже за первым экраном)
@@ -218,8 +218,9 @@ p { margin: 0; }
   position: absolute;
   z-index: -1;
   top: clamp(4.5rem, 9vh, 6.5rem);
-  right: clamp(0rem, 6vw, 7rem);
-  width: min(46vw, 92vh, 720px);
+  /* правый край эмблемы — по краю общей колонки сайта (1280px), а не экрана */
+  right: max(var(--gutter), calc((100% - 1280px) / 2));
+  width: min(40vw, 78vh, 600px);
   aspect-ratio: 570 / 480;
   transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform .9s var(--ease-out);
@@ -252,7 +253,7 @@ p { margin: 0; }
 
 .hero__inner {
   position: relative;
-  width: 100%; max-width: 1600px;
+  width: 100%; max-width: 1280px;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
@@ -418,8 +419,8 @@ p { margin: 0; }
 .sash {
   position: relative;
   z-index: 3;
-  height: clamp(6.5rem, 11vw, 9.5rem);
-  margin-top: clamp(-4.5rem, -4.5vw, -2.5rem);
+  height: clamp(5.5rem, 8vw, 7.5rem);
+  margin-top: clamp(-3.5rem, -3.5vw, -2rem);
   overflow: hidden;
 }
 .sash__band {
@@ -436,7 +437,7 @@ p { margin: 0; }
   background: var(--pine);
   border-block: 1px solid var(--line-strong);
   color: var(--gold);
-  font: clamp(.95rem, 1.6vw, 1.35rem)/1 var(--display);
+  font: clamp(.9rem, 1.3vw, 1.15rem)/1 var(--display);
 }
 .sash__band--front {
   translate: 0 -50%;
@@ -444,7 +445,7 @@ p { margin: 0; }
   padding: .85rem 0;
   background: var(--metal);
   color: var(--ink);
-  font: 800 clamp(1rem, 1.8vw, 1.5rem)/1 var(--text);
+  font: 800 clamp(.95rem, 1.4vw, 1.25rem)/1 var(--text);
   letter-spacing: .01em;
   text-transform: uppercase;
   box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, .55);
@@ -467,7 +468,7 @@ p { margin: 0; }
   margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
 }
 .sec-head h2, .rules__head h2 {
-  font-size: clamp(2.3rem, 4.8vw, 4.5rem);
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
   line-height: 1;
   letter-spacing: -.02em;
 }
@@ -485,7 +486,7 @@ p { margin: 0; }
   grid-template-areas: "name tag from toggle";
   align-items: center;
   gap: 1rem 2.5rem;
-  padding: clamp(.85rem, 1.5vw, 1.25rem) 0;
+  padding: clamp(.75rem, 1.2vw, 1rem) 0;
   border: 0;
   background: none;
   color: inherit;
@@ -495,7 +496,7 @@ p { margin: 0; }
 }
 .svc__name {
   grid-area: name;
-  font: clamp(1.8rem, 3.4vw, 3.3rem)/1.05 var(--display);
+  font: clamp(1.6rem, 2.6vw, 2.5rem)/1.05 var(--display);
   letter-spacing: -.02em;
   padding-bottom: .06em;
   background:
@@ -558,7 +559,7 @@ p { margin: 0; }
 /* ---------- Манифест ---------- */
 .manifest {
   position: relative;
-  padding: clamp(4rem, 8vw, 6.5rem) var(--gutter);
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
   background:
     radial-gradient(ellipse 60% 55% at 50% 55%, rgba(19, 41, 29, .9), transparent 75%);
   overflow: hidden;
@@ -566,7 +567,7 @@ p { margin: 0; }
 .manifest__text {
   max-width: 15em;
   margin-inline: auto;
-  font: clamp(2rem, 4.4vw, 4.4rem)/1.08 var(--display);
+  font: clamp(1.8rem, 3.5vw, 3.4rem)/1.08 var(--display);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
@@ -577,7 +578,7 @@ p { margin: 0; }
 .manifest__punch .w.on { color: var(--gold-hi); text-shadow: 0 0 .6em rgba(201, 164, 106, .35); }
 
 /* ---------- Правила ---------- */
-.rules { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); }
+.rules { padding: clamp(2.5rem, 5vw, 4rem) 0; border-top: 1px solid var(--line); }
 .rules__head {
   display: flex;
   align-items: flex-end;
@@ -601,7 +602,7 @@ p { margin: 0; }
 /* ---------- Запись ---------- */
 .booking {
   position: relative;
-  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+  padding: clamp(3rem, 5.5vw, 4.5rem) 0;
   background:
     radial-gradient(ellipse 50% 70% at 0% 100%, rgba(201, 164, 106, .1), transparent 70%),
     var(--forest);
@@ -614,7 +615,7 @@ p { margin: 0; }
   align-items: center;
 }
 .booking__head h2 {
-  font-size: clamp(2.8rem, 6vw, 5.8rem);
+  font-size: clamp(2.5rem, 4.6vw, 4.4rem);
   line-height: .98;
   letter-spacing: -.025em;
   padding-bottom: .06em;
